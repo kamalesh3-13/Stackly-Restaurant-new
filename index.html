@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>STACKLY - Fine Dining Restaurant | Exquisite Culinary Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fffaf7;
+            overflow-x: hidden;
+        }
+
+        /* === PRELOADER (Text only - no logo/circle) === */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #0a0a0a, #1e1e1e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .preloader-content {
+            text-align: center;
+            animation: gentleGlow 1.8s ease-in-out infinite;
+        }
+        @keyframes gentleGlow {
+            0% { opacity: 0.9; text-shadow: 0 0 0px #e74c3c;}
+            100% { opacity: 1; text-shadow: 0 0 12px #e74c3c;}
+        }
+        .preloader h2 {
+            color: #e74c3c;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+        }
+        .preloader .dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .preloader .dots span {
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            border-radius: 50%;
+            animation: bounceModern 1.2s ease-in-out infinite;
+        }
+        .preloader .dots span:nth-child(1) { animation-delay: 0s; }
+        .preloader .dots span:nth-child(2) { animation-delay: 0.2s; }
+        .preloader .dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounceModern {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.6;}
+            40% { transform: translateY(-16px); opacity: 1;}
+        }
+        .preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .main-content.show {
+            opacity: 1;
+        }
+
+        /* Animated background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, rgba(231,76,60,0.08), rgba(243,156,18,0.05));
+            animation: subtleZoom 40s infinite alternate;
+        }
+        @keyframes subtleZoom {
+            0% { transform: scale(1); opacity: 0.4;}
+            100% { transform: scale(1.2); opacity: 0.7;}
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-70px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(70px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .slide-left { animation: slideInLeft 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards; }
+        .slide-right { animation: slideInRight 0.8s ease forwards; }
+        .zoom-in { animation: zoomIn 0.7s ease forwards; }
+        .fade-up { animation: fadeUp 0.9s ease forwards; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation + Mobile Menu */
+        nav {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .logo {
+            display:inline-block;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .logo-img {
+            width: 300px;
+            height: auto;
+            border-radius: 0%;
+            object-fit: contain;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+            background: white;
+            padding: 4px;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+        .nav-link:hover {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            transform: translateY(-3px);
+        }
+        /* Mobile menu button + fullscreen overlay menu */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 1001;
+            position: relative;
+        }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(145deg, #0a0a0a, #1e1e1e);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.8rem;
+            z-index: 99999;
+            animation: fadeInMenu 0.3s ease;
+        }
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .mobile-menu-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            background: rgba(231, 76, 60, 0.12);
+            border: 1.5px solid rgba(231, 76, 60, 0.5);
+            border-radius: 50%;
+            color: #e74c3c;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .mobile-menu-close:hover {
+            background: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+        }
+        .mobile-menu .nav-link {
+            padding: 14px 40px;
+            text-align: center;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff !important;
+            letter-spacing: 1px;
+            width: 80%;
+            transition: all 0.25s;
+            text-decoration: none;
+            display: block;
+        }
+        .mobile-menu .nav-link:hover {
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            color: #fff !important;
+            transform: scale(1.04);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 90px 0 70px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 4.2rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #e74c3c, #e67e22, #f39c12);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        .reserve-btn {
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(231,76,60,0.3);
+        }
+        .reserve-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 35px rgba(231,76,60,0.4);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 32px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            transform: translateY(-12px);
+            background: linear-gradient(145deg, #fff, #fff6f0);
+            box-shadow: 0 25px 40px rgba(231, 76, 60, 0.2);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            font-family: 'Playfair Display', serif;
+            margin: 70px 0 40px;
+            color: #2c2c2c;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 90px;
+            height: 3px;
+            background: linear-gradient(90deg, #e74c3c, #e67e22);
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            padding: 20px 0;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: all 0.35s;
+            cursor: pointer;
+        }
+        .menu-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 28px 45px rgba(231, 76, 60, 0.25);
+        }
+        .menu-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .menu-card:hover .menu-img {
+            transform: scale(1.06);
+        }
+        .menu-content {
+            padding: 18px 20px;
+            text-align: center;
+        }
+        .menu-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #2c2c2c;
+        }
+        .menu-content p {
+            color: #777;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+        }
+        .price {
+            color: #e74c3c;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin: 70px 0 30px;
+        }
+        .map-wrapper {
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            height: 420px;
+        }
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .map-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .map-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #555;
+            font-weight: 500;
+        }
+        .map-info-item i {
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+
+        /* Chefs, Reviews, Gallery */
+        .chefs-grid, .reviews-grid, .gallery-grid {
+            display: grid;
+            gap: 35px;
+            padding: 30px 0;
+        }
+        .chefs-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .reviews-grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+        .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 22px; }
+        .chef-card, .review-card {
+            background: white;
+            border-radius: 28px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.35s;
+            cursor: pointer;
+        }
+        .chef-card:hover {
+            transform: translateY(-8px);
+            background: linear-gradient(135deg, #fff, #ffece2);
+        }
+        .review-card {
+            transition: 0.3s;
+        }
+        .review-card:hover {
+            transform: translateX(12px);
+            background: linear-gradient(125deg, #e74c3c, #e67e22);
+            color: white;
+            box-shadow: 0 20px 35px rgba(231,76,60,0.35);
+        }
+        .gallery-item {
+            height: 190px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 24px;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03) rotate(0.5deg);
+            box-shadow: 0 15px 30px rgba(231,76,60,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #ddd;
+            padding: 50px 0 25px;
+            margin-top: 70px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+        .footer-section h3 {
+            color: #e74c3c;
+            margin-bottom: 18px;
+        }
+        .social-icons i {
+            font-size: 1.6rem;
+            margin-right: 18px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .social-icons i:hover {
+            color: #e67e22;
+            transform: translateY(-4px);
+        }
+
+        /* Reservation Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            z-index: 2100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 36px;
+            padding: 32px;
+            animation: modalPop 0.3s ease-out;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #777;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 1px solid #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #e74c3c;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(231,76,60,0.2);
+        }
+        .submit-reservation {
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-reservation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231,76,60,0.4);
+        }
+        .success-booking {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 50px;
+            font-weight: 500;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: flex; align-items: center; }
+            .hero h1 { font-size: 2.3rem; }
+            .section-title { font-size: 1.9rem; }
+            .logo-img { width: 140px; height: auto; }
+            .nav-container { padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+
+<!-- PRELOADER - text only, no logo -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <h2>STACKLY</h2>
+        <div class="dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</div>
+<div class="main-content" id="mainContent">
+    <div class="animated-bg"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img class="logo-img" src="https://mathika0404.github.io/digital_marketing/images/stackly_logo.png" alt="Stackly Logo" onerror="this.src='https://placehold.co/50x50?text=S'">
+                <h1></h1>
+            </div>
+            <div class="nav-links">
+                <a class="nav-link" onclick="window.location.href='index.html'">Home</a>
+                <a class="nav-link dummy-link">Menu</a>
+                <a class="nav-link dummy-link">Specials</a>
+                <a class="nav-link" id="reservationNavBtn">Reservations</a>
+                <a class="nav-link dummy-link">Contact</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+            <a class="nav-link" onclick="closeMobileMenu(); window.location.href='index.html'">Home</a>
+            <a class="nav-link dummy-link" onclick="closeMobileMenu()">Menu</a>
+            <a class="nav-link dummy-link" onclick="closeMobileMenu()">Specials</a>
+            <a class="nav-link" id="mobileReserveBtn">Reservations</a>
+            <a class="nav-link dummy-link" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero fade-up">
+            <h1>Serving Taste & Innovation</h1>
+            <p>Experience culinary excellence with STACKLY's signature dishes</p>
+            <button class="reserve-btn" id="heroReserveBtn">📅 Book a Table →</button>
+        </section>
+
+        <div class="stats">
+            <div class="stat-card zoom-in"><i class="fas fa-smile-wink"></i><h3>15,000+</h3><p>Happy Guests</p></div>
+            <div class="stat-card zoom-in"><i class="fas fa-utensils"></i><h3>120+</h3><p>Exotic Dishes</p></div>
+            <div class="stat-card zoom-in"><i class="fas fa-chef-hat"></i><h3>25+</h3><p>Expert Chefs</p></div>
+            <div class="stat-card zoom-in"><i class="fas fa-award"></i><h3>35+</h3><p>Culinary Awards</p></div>
+        </div>
+
+        <h2 class="section-title slide-right">Our Signature Dishes</h2>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://tse1.mm.bing.net/th/id/OIP.LySUo9WHrg4DGSdEYu-MawHaE8?pid=Api&P=0&h=180')"></div><div class="menu-content"><h3>Tandoori Platter</h3><p>Smoky and spiced delight</p><div class="price">₹899</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Wood-Fired Pizza</h3><p>Authentic Napoli style</p><div class="price">₹649</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Coastal Seafood</h3><p>Coconut curry richness</p><div class="price">₹1299</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Butter Chicken</h3><p>Classic mughlai gravy</p><div class="price">₹599</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://tse3.mm.bing.net/th/id/OIP.n17zay4lf2i1TnocMhuFGAHaGt?pid=Api&P=0&h=180')"></div><div class="menu-content"><h3>Royal Biryani</h3><p>Slow cooked aroma</p><div class="price">₹449</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.OermP9dKqE2sOOlxGzXXiwAAAA?pid=Api&P=0&h=180')"></div><div class="menu-content"><h3>Paneer Tikka</h3><p>Chargrilled perfection</p><div class="price">₹399</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Burger Deluxe</h3><p>Double cheese & patty</p><div class="price">₹349</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Creamy Pasta</h3><p>Alfredo white sauce</p><div class="price">₹399</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1600891964092-4316c288032e?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Grilled Salmon</h3><p>Norwegian lemon butter</p><div class="price">₹1499</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://tse3.mm.bing.net/th/id/OIP.tTgrph4eEOGy2DKxT9LnSgHaE8?pid=Api&P=0&h=180')"></div><div class="menu-content"><h3>Chocolate Fondant</h3><p>Molten lava cake</p><div class="price">₹349</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Gulab Jamun</h3><p>Warm Indian sweet</p><div class="price">₹199</div></div></div>
+            <div class="menu-card"><div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&h=350&fit=crop')"></div><div class="menu-content"><h3>Mango Cheesecake</h3><p>Seasonal bliss</p><div class="price">₹299</div></div></div>
+        </div>
+
+        <h2 class="section-title slide-left">Our Master Chefs</h2>
+        <div class="chefs-grid">
+            <div class="chef-card"><i class="fas fa-user-tie"></i><h3>Arjun Mehra</h3><p>Executive Chef, 15+ Years</p></div>
+            <div class="chef-card"><i class="fas fa-user-chef"></i><h3>Priya Nair</h3><p>Pastry Maestro</p></div>
+            <div class="chef-card"><i class="fas fa-user-graduate"></i><h3>Rahul Sharma</h3><p>Grill Specialist</p></div>
+            <div class="chef-card"><i class="fas fa-user-astronaut"></i><h3>Sneha Kapoor</h3><p>Italian Virtuoso</p></div>
+        </div>
+
+        <h2 class="section-title slide-right">Our Ambiance</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&h=400&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=500&h=400&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=400&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=500&h=400&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=500&h=400&fit=crop')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&h=400&fit=crop')"></div>
+        </div>
+
+        <h2 class="section-title slide-left">Guest Reviews</h2>
+        <div class="reviews-grid">
+            <div class="review-card"><i class="fas fa-quote-left"></i><p>"Best dining experience! The ambiance and food are exceptional."</p><h4>- Vikram Patel</h4></div>
+            <div class="review-card"><i class="fas fa-quote-left"></i><p>"Incredible seafood and dessert selection. Will return!"</p><h4>- Ananya Reddy</h4></div>
+            <div class="review-card"><i class="fas fa-quote-left"></i><p>"Perfect place for family dinners. Amazing service!"</p><h4>- Kiran Nambiar</h4></div>
+        </div>
+
+        <!-- MAP SECTION -->
+        <section class="map-section">
+            <h2 class="section-title slide-left">Find Us Here</h2>
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.8!2d78.1460!3d11.6643!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1b1b1b1b1b1%3A0x1b1b1b1b1b1b1b1b!2sMMR%20Complex%2C%20Chinna%20Thirupathi%2C%20Salem%2C%20Tamil%20Nadu%20636008!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Stackly Restaurant Location">
+                </iframe>
+            </div>
+            <div class="map-info">
+                <div class="map-info-item"><i class="fas fa-map-marker-alt"></i><span>MMR Complex, Chinna Thirupathi, Salem, TN 636008</span></div>
+                <div class="map-info-item"><i class="fas fa-phone-alt"></i><span>+91 80 4567 8901</span></div>
+                <div class="map-info-item"><i class="fas fa-clock"></i><span>Mon–Fri: 12PM–11PM &nbsp;|&nbsp; Sat–Sun: 11AM–12AM</span></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><i class="fas fa-map-marker-alt"></i><h3>Our Location</h3><p>MMR Complex, Chinna Thirupathi, Salem, Tamil Nadu 636008</p></div>
+                <div class="footer-section"><i class="fas fa-phone-alt"></i><h3>Reservations</h3><p>📞 +91 80 4567 8901<br>✉️ dining@stackly.in</p></div>
+                <div class="footer-section"><i class="fas fa-clock"></i><h3>Hours</h3><p>Mon-Fri: 12PM - 11PM<br>Sat-Sun: 11AM - 12AM</p></div>
+                <div class="footer-section"><i class="fas fa-heart"></i><h3>Follow Us</h3><div class="social-icons"><i class="fab fa-instagram dummy-link"></i><i class="fab fa-facebook dummy-link"></i><i class="fab fa-twitter dummy-link"></i></div></div>
+            </div>
+            <div class="copyright"><p>© 2025 STACKLY Restaurant. Elevated culinary art.</p></div>
+        </div>
+    </footer>
+</div>
+
+<!-- RESERVATION MODAL (Fully functional - no 404 redirect) -->
+<div id="reservationModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <h2 style="text-align:center;"><i class="fas fa-calendar-alt"></i> Reserve Your Table</h2>
+        <form id="reservationForm">
+            <div class="form-group"><input type="text" id="guestName" placeholder="Full Name" required></div>
+            <div class="form-group"><input type="email" id="guestEmail" placeholder="Email Address" required></div>
+            <div class="form-group"><input type="tel" id="guestPhone" placeholder="Phone Number" required></div>
+            <div class="form-group"><input type="date" id="reserveDate" required></div>
+            <div class="form-group"><input type="time" id="reserveTime" required></div>
+            <div class="form-group">
+                <select id="guestCount" required>
+                    <option value="">Number of Guests</option>
+                    <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+                    <option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option>
+                </select>
+            </div>
+            <button type="submit" class="submit-reservation"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+            <div id="formSuccessMsg" class="success-booking">🎉 Table reserved successfully! We'll contact you shortly.</div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Preloader
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('hide');
+            document.getElementById('mainContent').classList.add('show');
+        }, 1500);
+    });
+
+    // Mobile menu toggle - fullscreen overlay
+    const mobileToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+    function openMobileMenu() {
+        mobileMenu.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+        mobileMenu.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    mobileToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openMobileMenu();
+    });
+    mobileMenuClose.addEventListener('click', closeMobileMenu);
+
+    // Close on backdrop click (clicking outside the links)
+    mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) closeMobileMenu();
+    });
+
+    // RESERVATION BUTTONS - Redirect to 404 page
+    const modal = document.getElementById('reservationModal');
+    const openModalBtns = [
+        document.getElementById('heroReserveBtn'),
+        document.getElementById('reservationNavBtn'),
+        document.getElementById('mobileReserveBtn')
+    ];
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const successMsgDiv = document.getElementById('formSuccessMsg');
+    const reservationForm = document.getElementById('reservationForm');
+
+    // Redirect to 404 page for all reservation/book a table buttons
+    function redirectTo404(e) {
+        if(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        window.location.href = '404.html';
+    }
+
+    // Attach redirect to all reservation buttons
+    openModalBtns.forEach(btn => {
+        if(btn) {
+            btn.addEventListener('click', redirectTo404);
+        }
+    });
+
+    // Close modal events
+    closeModalBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+        successMsgDiv.style.display = 'none';
+        reservationForm.reset();
+    });
+    window.addEventListener('click', (e) => { 
+        if(e.target === modal) {
+            modal.style.display = 'none';
+            successMsgDiv.style.display = 'none';
+            reservationForm.reset();
+        }
+    });
+
+    // Handle form submission - SUCCESSFUL BOOKING without 404
+    reservationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Simple validation
+        const name = document.getElementById('guestName').value.trim();
+        const email = document.getElementById('guestEmail').value.trim();
+        const phone = document.getElementById('guestPhone').value.trim();
+        const date = document.getElementById('reserveDate').value;
+        const time = document.getElementById('reserveTime').value;
+        const guests = document.getElementById('guestCount').value;
+        
+        if(!name || !email || !phone || !date || !time || !guests) {
+            alert("Please fill in all reservation details.");
+            return;
+        }
+        
+        // Show success message and reset
+        successMsgDiv.style.display = 'block';
+        reservationForm.reset();
+        
+        // Close modal after 2 seconds and show final confirmation
+        setTimeout(() => {
+            modal.style.display = 'none';
+            successMsgDiv.style.display = 'none';
+            alert(`✨ Thank you ${name}! Your table for ${guests} on ${date} at ${time} is confirmed. We look forward to welcoming you to STACKLY. ✨`);
+        }, 1800);
+    });
+
+    // Dummy links only for menu/specials/contact/stat cards/social — redirect to 404
+    document.querySelectorAll('.dummy-link').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = '404.html';
+        });
+    });
+    
+    // Stat cards and menu cards, chefs, reviews, gallery items also go to 404 (dummy)
+    document.querySelectorAll('.stat-card, .menu-card, .chef-card, .review-card, .gallery-item').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = '404.html';
+        });
+    });
+</script>
+</body>
+</html>

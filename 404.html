@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | STACKLY Fine Dining</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles effect */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(231, 76, 60, 0.15);
+            border-radius: 50%;
+            animation: floatParticle 20s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .error-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 700px;
+            margin: 2rem;
+            animation: containerGlow 0.8s ease-out;
+        }
+
+        @keyframes containerGlow {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* Logo area */
+        .logo-area {
+            margin-bottom: 2rem;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 0 40px rgba(231, 76, 60, 0.5);
+            animation: pulseRing 2s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(231, 76, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+
+        .logo-circle i {
+            font-size: 3.5rem;
+            color: white;
+            animation: iconSpin 8s infinite linear;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-area h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #e74c3c, #e67e22, #f39c12);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* 404 Number styling */
+        .error-code {
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .glitch {
+            font-size: 8rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #e74c3c;
+            text-shadow: 
+                3px 3px 0 #e67e22,
+                -3px -3px 0 #f39c12;
+            animation: glitchAnim 3s infinite;
+            position: relative;
+        }
+
+        @keyframes glitchAnim {
+            0%, 100% {
+                transform: skew(0deg, 0deg);
+                text-shadow: 3px 3px 0 #e67e22, -3px -3px 0 #f39c12;
+            }
+            95% {
+                transform: skew(0deg, 0deg);
+                text-shadow: 3px 3px 0 #e67e22, -3px -3px 0 #f39c12;
+            }
+            96% {
+                transform: skew(5deg, 2deg);
+                text-shadow: -3px -3px 0 #e67e22, 3px 3px 0 #f39c12;
+            }
+            97% {
+                transform: skew(-3deg, -1deg);
+                text-shadow: 3px -3px 0 #e67e22, -3px 3px 0 #f39c12;
+            }
+            98% {
+                transform: skew(0deg, 0deg);
+                text-shadow: 3px 3px 0 #e67e22, -3px -3px 0 #f39c12;
+            }
+        }
+
+        /* Title and message */
+        .error-title {
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            color: white;
+            margin: 1rem 0;
+            letter-spacing: 2px;
+        }
+
+        .error-message {
+            color: #ccc;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .error-message i {
+            color: #e74c3c;
+            margin: 0 5px;
+        }
+
+        /* Decorative elements */
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e74c3c, #e67e22, transparent);
+            margin: 1.5rem auto;
+        }
+
+        /* Button styles */
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .home-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.5);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: #e74c3c;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            border: 2px solid #e74c3c;
+            cursor: pointer;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(231, 76, 60, 0.1);
+            transform: translateY(-3px);
+            border-color: #e67e22;
+            color: #e67e22;
+        }
+
+        /* Animated food icons */
+        .floating-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: floatAround 15s infinite linear;
+        }
+
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate(30px, -30px) rotate(180deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .glitch {
+                font-size: 5rem;
+            }
+            .error-title {
+                font-size: 1.5rem;
+            }
+            .home-btn, .secondary-btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            .btn-container {
+                gap: 0.8rem;
+            }
+        }
+
+        /* Hunger meter easter egg */
+        .hunger-meter {
+            margin-top: 2rem;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .meter-label {
+            color: #aaa;
+            font-size: 0.75rem;
+            margin-bottom: 5px;
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            border-radius: 3px;
+            animation: fillMeter 2s ease-out forwards;
+        }
+
+        @keyframes fillMeter {
+            0% { width: 0%; }
+            100% { width: 76%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Animated background particles -->
+<div class="bg-particles" id="particles"></div>
+
+<!-- Floating food icons for ambiance -->
+<div class="floating-items">
+    <i class="fas fa-utensils float-item" style="top: 10%; left: 5%; animation-duration: 18s;"></i>
+    <i class="fas fa-wine-glass-alt float-item" style="top: 70%; left: 85%; animation-duration: 22s; animation-delay: 2s;"></i>
+    <i class="fas fa-cheese float-item" style="top: 20%; left: 90%; animation-duration: 15s; animation-delay: 4s;"></i>
+    <i class="fas fa-pizza-slice float-item" style="top: 80%; left: 10%; animation-duration: 20s; animation-delay: 1s;"></i>
+    <i class="fas fa-cocktail float-item" style="top: 40%; left: 95%; animation-duration: 25s;"></i>
+</div>
+
+<div class="error-container">
+    <!-- Logo area with stackly branding -->
+    <div class="logo-area">
+        <div class="logo-circle">
+            <i class="fas fa-utensil-spoon"></i>
+        </div>
+        <h2>STACKLY</h2>
+    </div>
+
+    <!-- 404 Glitch effect -->
+    <div class="error-code">
+        <div class="glitch">404</div>
+    </div>
+
+    <!-- Main message -->
+    <div class="error-title">
+        <i class="fas fa-search"></i> Page Not Found
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i> Oops! The page you're looking for seems to have wandered off our menu.
+        <br><br>
+        Our chefs are busy preparing something amazing, but this dish isn't ready yet.
+        <br>
+        <i class="fas fa-arrow-left"></i> Let's get you back to the restaurant <i class="fas fa-arrow-right"></i>
+    </div>
+
+    <!-- Buttons - Back to Home (main) and Contact Us -->
+    <div class="btn-container">
+        <a href="index.html" class="home-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        <a href="index.html" class="secondary-btn" id="contactRedirect">
+            <i class="fas fa-envelope"></i> Contact Support
+        </a>
+    </div>
+
+    <!-- Fun hunger meter -->
+    <div class="hunger-meter">
+        <div class="meter-label">
+            <i class="fas fa-fire"></i> Hunger level for this page: 76% unsatisfied
+        </div>
+        <div class="meter-bar">
+            <div class="meter-fill"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Generate floating particles dynamically
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.opacity = Math.random() * 0.3 + 0.1;
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Smooth redirect with subtle animation for contact button
+    document.getElementById('contactRedirect').addEventListener('click', function(e) {
+        e.preventDefault();
+        // Add a little visual feedback
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 150);
+    });
+
+    // Add hover effect to buttons
+    const buttons = document.querySelectorAll('.home-btn, .secondary-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.style.transition = 'all 0.3s ease';
+        });
+    });
+
+    // Parallax effect on floating items
+    document.addEventListener('mousemove', function(e) {
+        const floats = document.querySelectorAll('.float-item');
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+        
+        floats.forEach((item, index) => {
+            const speed = 20 + index * 5;
+            const x = (mouseX - 0.5) * speed;
+            const y = (mouseY - 0.5) * speed;
+            item.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    });
+
+    // Initialize particles
+    createParticles();
+
+    // Optional: Console welcome message
+    console.log("%c🍽️ STACKLY Fine Dining - Even our 404 page serves style! 🍷", "color: #e74c3c; font-size: 16px; font-weight: bold;");
+    console.log("%cBack to home for an exquisite culinary experience →", "color: #e67e22; font-size: 12px;");
+</script>
+</body>
+</html>
